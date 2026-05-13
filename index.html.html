@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PayPanel PK</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:600px;
+height:600px;
+background:rgba(0,255,136,0.15);
+filter:blur(120px);
+top:-200px;
+right:-100px;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:rgba(0,132,255,0.12);
+filter:blur(120px);
+bottom:-200px;
+left:-100px;
+z-index:-1;
+}
+
+.container{
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+width:270px;
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(14px);
+border-right:1px solid rgba(255,255,255,0.08);
+padding:30px 20px;
+position:fixed;
+height:100vh;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:28px;
+font-weight:700;
+margin-bottom:50px;
+}
+
+.logo-box{
+width:48px;
+height:48px;
+border-radius:14px;
+background:linear-gradient(135deg,#00ff88,#00bfff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+color:#000;
+}
+
+.menu a{
+display:flex;
+align-items:center;
+gap:12px;
+padding:16px 18px;
+margin-bottom:15px;
+background:rgba(255,255,255,0.03);
+border-radius:16px;
+color:#d7d7d7;
+text-decoration:none;
+transition:0.3s;
+}
+
+.menu a:hover,
+.menu a.active{
+background:linear-gradient(135deg,#00ff88,#00bfff);
+color:black;
+transform:translateX(5px);
+font-weight:600;
+box-shadow:0 0 25px rgba(0,255,136,0.35);
+}
+
+.main{
+margin-left:270px;
+padding:40px;
+width:100%;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:35px;
+}
+
+.search{
+background:rgba(255,255,255,0.05);
+padding:14px 20px;
+border-radius:18px;
+width:320px;
+border:1px solid rgba(255,255,255,0.06);
+color:white;
+}
+
+.profile{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.avatar{
+width:52px;
+height:52px;
+border-radius:50%;
+background:linear-gradient(135deg,#00ff88,#00bfff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+color:black;
+}
+
+.hero{
+background:linear-gradient(135deg,rgba(0,255,136,0.15),rgba(0,132,255,0.12));
+border:1px solid rgba(255,255,255,0.08);
+padding:40px;
+border-radius:30px;
+backdrop-filter:blur(16px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:35px;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.hero p{
+color:#c8c8c8;
+max-width:550px;
+line-height:1.7;
+}
+
+.hero button{
+margin-top:25px;
+padding:15px 28px;
+border:none;
+border-radius:16px;
+background:linear-gradient(135deg,#00ff88,#00bfff);
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+.hero button:hover{
+transform:scale(1.05);
+box-shadow:0 0 30px rgba(0,255,136,0.4);
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-bottom:35px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:26px;
+padding:28px;
+backdrop-filter:blur(14px);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(0,255,136,0.15);
+}
+
+.card h3{
+font-size:15px;
+color:#b5b5b5;
+margin-bottom:14px;
+}
+
+.card h2{
+font-size:34px;
+margin-bottom:10px;
+}
+
+.card span{
+color:#00ff88;
+font-size:14px;
+}
+
+.section-title{
+font-size:28px;
+margin-bottom:20px;
+}
+
+.transactions{
+background:rgba(255,255,255,0.04);
+border-radius:30px;
+padding:30px;
+border:1px solid rgba(255,255,255,0.08);
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:18px;
+text-align:left;
+}
+
+th{
+color:#00ff88;
+font-size:14px;
+}
+
+tr{
+border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.status{
+padding:8px 14px;
+border-radius:40px;
+font-size:13px;
+font-weight:600;
+}
+
+.success{
+background:rgba(0,255,136,0.15);
+color:#00ff88;
+}
+
+.pending{
+background:rgba(255,170,0,0.15);
+color:#ffb300;
+}
+
+.footer{
+margin-top:40px;
+text-align:center;
+color:#777;
+font-size:14px;
+}
+
+@media(max-width:900px){
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+
+.container{
+flex-direction:column;
+}
+
+.main{
+margin-left:0;
+padding:20px;
+}
+
+.hero{
+flex-direction:column;
+gap:25px;
+align-items:flex-start;
+}
+
+.hero h1{
+font-size:34px;
+}
+
+.topbar{
+flex-direction:column;
+gap:20px;
+align-items:flex-start;
+}
+
+.search{
+width:100%;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+<div class="logo">
+<div class="logo-box">Rs</div>
+<div>PayPanel PK</div>
+</div>
+
+<div class="menu">
+<a href="#" class="active">🏠 Dashboard</a>
+<a href="#">💸 Transactions</a>
+<a href="#">📈 Analytics</a>
+<a href="#">💳 Withdraw</a>
+<a href="#">👤 Profile</a>
+<a href="#">⚙ Settings</a>
+</div>
+</div>
+
+<div class="main">
+
+<div class="topbar">
+<input type="text" class="search" placeholder="Search payments, clients, transactions...">
+
+<div class="profile">
+<div>
+<h4>Ali Raza</h4>
+<p style="color:#aaa;font-size:14px;">Premium Member</p>
+</div>
+<div class="avatar">AR</div>
+</div>
+</div>
+
+<div class="hero">
+<div>
+<h1>Track Your Freelance Payments</h1>
+<p>Modern fintech dashboard for Pakistani freelancers to manage Fiverr, Upwork, Payoneer, PayPal and client transactions in one clean premium interface.</p>
+<button>Explore Dashboard</button>
+</div>
+
+<div>
+<img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png" width="220">
+</div>
+</div>
+
+<div class="stats">
+<div class="card">
+<h3>Total Balance</h3>
+<h2>$12,450</h2>
+<span>+18% this month</span>
+</div>
+
+<div class="card">
+<h3>Pending Payments</h3>
+<h2>$2,100</h2>
+<span>5 active clients</span>
+</div>
+
+<div class="card">
+<h3>Total Withdrawn</h3>
+<h2>$18,900</h2>
+<span>Updated today</span>
+</div>
+
+<div class="card">
+<h3>Monthly Revenue</h3>
+<h2>$4,350</h2>
+<span>Highest growth</span>
+</div>
+</div>
+
+<h2 class="section-title">Recent Transactions</h2>
+
+<div class="transactions">
+<table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Platform</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>John Smith</td>
+<td>Fiverr</td>
+<td>$320</td>
+<td><span class="status success">Completed</span></td>
+<td>13 Aug 2026</td>
+</tr>
+
+<tr>
+<td>Alex Studio</td>
+<td>Upwork</td>
+<td>$980</td>
+<td><span class="status pending">Pending</span></td>
+<td>12 Aug 2026</td>
+</tr>
+
+<tr>
+<td>CryptoTech</td>
+<td>Direct Client</td>
+<td>$1,240</td>
+<td><span class="status success">Completed</span></td>
+<td>11 Aug 2026</td>
+</tr>
+
+<tr>
+<td>Media Hub</td>
+<td>X/Twitter</td>
+<td>$450</td>
+<td><span class="status success">Completed</span></td>
+<td>10 Aug 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer">
+© 2026 PayPanel PK — Designed for Pakistani Freelancers
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
